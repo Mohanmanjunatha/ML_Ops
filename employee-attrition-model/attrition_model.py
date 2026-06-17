@@ -29,6 +29,11 @@ model = LogisticRegression(max_iter=1000)
 
 # 6. Train model
 model.fit(X_train, y_train)
+import pickle
+with open("attrition_model.pkl", "wb") as f:
+    pickle.dump(model, f)
+
+print("Model saved successfully")
 
 # 7. Make predictions on test data
 y_pred = model.predict(X_test)
